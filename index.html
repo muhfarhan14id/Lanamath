@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Situs Penghitungan Matematis Lengkap</title>
+    <title>MathMaster: Notasi Ilmiah & Geometri</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -12,48 +12,57 @@
         .fade-in { animation: fadeIn 0.3s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .active-tab { background-color: #2563eb; color: white; }
+        /* Grid background for translation graph */
+        .graph-bg {
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px), linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col md:flex-row">
 
     <!-- Sidebar Navigation -->
-    <aside class="w-full md:w-64 bg-white shadow-lg md:h-screen flex-shrink-0 z-10">
-        <div class="p-6 border-b border-slate-100 bg-blue-600 text-white">
-            <h1 class="text-xl font-bold"><i class="fas fa-calculator mr-2"></i>MathMaster</h1>
-            <p class="text-xs text-blue-200 mt-1">Alat Bantu Hitung & Belajar</p>
+    <aside class="w-full md:w-64 bg-white shadow-lg md:h-screen flex-shrink-0 z-10 overflow-y-auto">
+        <div class="p-6 border-b border-slate-100 bg-blue-700 text-white sticky top-0 z-20">
+            <h1 class="text-xl font-bold"><i class="fas fa-calculator mr-2"></i>MathMaster <span class="text-xs bg-blue-500 px-1 rounded">V2</span></h1>
+            <p class="text-xs text-blue-200 mt-1">Alat Bantu Hitung Lengkap</p>
         </div>
-        <nav class="p-4 space-y-2 overflow-y-auto h-full pb-20">
-            <button onclick="switchTab('tab-eksponen')" id="btn-tab-eksponen" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center active-tab">
+        <nav class="p-4 space-y-2 pb-20">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-2 px-2">Bilangan Berpangkat</div>
+            <button onclick="switchTab('tab-eksponen')" id="btn-tab-eksponen" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center active-tab">
                 <i class="fas fa-superscript w-6"></i> Eksponen Dasar
             </button>
-            <button onclick="switchTab('tab-operasi')" id="btn-tab-operasi" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
-                <i class="fas fa-random w-6"></i> Sifat Operasi
+            <button onclick="switchTab('tab-notasi')" id="btn-tab-notasi" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
+                <i class="fas fa-flask w-6"></i> Notasi Ilmiah (Baru)
             </button>
-            <button onclick="switchTab('tab-populasi')" id="btn-tab-populasi" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
-                <i class="fas fa-chart-line w-6"></i> Pertumbuhan Populasi
+            <button onclick="switchTab('tab-analisis')" id="btn-tab-analisis" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
+                <i class="fas fa-microscope w-6"></i> Analisis Data Sains (Baru)
             </button>
-            <button onclick="switchTab('tab-akar')" id="btn-tab-akar" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
-                <i class="fas fa-square-root-alt w-6"></i> Akar & Pangkat
+
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Akar & Bentuk Akar</div>
+            <button onclick="switchTab('tab-akar')" id="btn-tab-akar" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
+                <i class="fas fa-square-root-alt w-6"></i> Definisi Akar
             </button>
-            <button onclick="switchTab('tab-sederhana')" id="btn-tab-sederhana" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
-                <i class="fas fa-magic w-6"></i> Menyederhanakan Akar
+            <button onclick="switchTab('tab-sederhana')" id="btn-tab-sederhana" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
+                <i class="fas fa-magic w-6"></i> Menyederhanakan
             </button>
-             <button onclick="switchTab('tab-kasus')" id="btn-tab-kasus" class="w-full text-left px-4 py-3 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
-                <i class="fas fa-lightbulb w-6"></i> Studi Kasus
+
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 mt-4 px-2">Geometri & Transformasi</div>
+            <button onclick="switchTab('tab-translasi')" id="btn-tab-translasi" class="nav-btn w-full text-left px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors flex items-center">
+                <i class="fas fa-arrows-alt w-6"></i> Translasi (Baru)
             </button>
         </nav>
     </aside>
 
     <!-- Main Content -->
-    <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen">
+    <main class="flex-1 p-4 md:p-8 overflow-y-auto h-screen relative">
         
-        <!-- MODULE 1: Eksponen Dasar -->
+        <!-- MODULE 1: Eksponen Dasar (Existing) -->
         <section id="tab-eksponen" class="fade-in space-y-6">
-            <header class="mb-6">
+            <header class="mb-6 border-b pb-4">
                 <h2 class="text-2xl font-bold text-slate-800">Bilangan Berpangkat (Eksponen)</h2>
                 <p class="text-slate-600">Menghitung pangkat bulat positif, negatif, dan nol.</p>
             </header>
-
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                     <div>
@@ -65,551 +74,421 @@
                         <input type="number" id="power-exp" class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500" placeholder="Contoh: -3 atau 0">
                     </div>
                 </div>
-                <button onclick="calcBasicExponent()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Hitung</button>
-
+                <button onclick="calcBasicExponent()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition shadow">Hitung</button>
                 <div id="result-eksponen" class="mt-6 hidden bg-blue-50 p-4 rounded-lg border border-blue-100">
-                    <h3 class="font-semibold text-blue-800 mb-2">Hasil Analisis:</h3>
-                    <div id="exp-steps" class="space-y-2 text-slate-700 font-mono text-sm md:text-base"></div>
-                </div>
-
-                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-500 bg-slate-50 p-4 rounded">
-                    <div>
-                        <strong class="text-slate-700">Pangkat Nol:</strong><br>
-                        Setiap bilangan (selain 0) dipangkatkan 0 hasilnya adalah 1.<br>
-                        <span class="math-font">a<sup>0</sup> = 1</span>
-                    </div>
-                    <div>
-                        <strong class="text-slate-700">Pangkat Negatif:</strong><br>
-                        Pangkat negatif adalah kebalikan dari pangkat positif.<br>
-                        <span class="math-font">a<sup>-n</sup> = 1 / a<sup>n</sup></span>
-                    </div>
+                    <div id="exp-steps" class="space-y-2 text-slate-700 font-mono text-lg"></div>
                 </div>
             </div>
         </section>
 
-        <!-- MODULE 2: Operasi Eksponen -->
-        <section id="tab-operasi" class="hidden fade-in space-y-6">
-            <header class="mb-6">
-                <h2 class="text-2xl font-bold text-slate-800">Sifat-Sifat Operasi Eksponen</h2>
-                <p class="text-slate-600">Menghitung operasi perkalian dan pembagian bilangan berpangkat dengan basis sama.</p>
+        <!-- MODULE 2: Notasi Ilmiah (NEW) -->
+        <section id="tab-notasi" class="hidden fade-in space-y-6">
+            <header class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-800">Konversi Notasi Ilmiah (Bentuk Baku)</h2>
+                <p class="text-slate-600">Mengubah bilangan desimal menjadi format $a \times 10^n$ dimana $1 \le a < 10$.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Converter Box -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-lg mb-4 text-indigo-700">Konverter Desimal ke Ilmiah</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Masukkan Bilangan Desimal</label>
+                            <input type="number" step="any" id="sci-input" class="w-full p-3 border rounded font-mono text-lg" placeholder="Contoh: 0.000056 atau 150000000">
+                        </div>
+                        
+                        <!-- Quick Presets -->
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setSciInput(149600000)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-600">Jarak Bumi-Matahari</button>
+                            <button onclick="setSciInput(0.0000015)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-600">Ukuran Bakteri</button>
+                            <button onclick="setSciInput(5972000000000000000000000)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-600">Massa Bumi</button>
+                        </div>
+
+                        <button onclick="calcScientific()" class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 shadow font-bold">Konversi ke Bentuk Baku</button>
+                    </div>
+
+                    <div id="sci-result" class="mt-6 hidden p-4 bg-indigo-50 border border-indigo-100 rounded-lg text-center">
+                        <p class="text-sm text-slate-500 mb-1">Hasil Konversi:</p>
+                        <div class="text-3xl font-bold text-indigo-800 math-font" id="sci-output-val"></div>
+                        <div class="mt-3 text-sm text-left bg-white p-3 rounded border border-indigo-100 text-slate-600" id="sci-explanation"></div>
+                    </div>
+                </div>
+
+                <!-- Theory Box -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-lg mb-4 text-slate-700">Aturan Notasi Ilmiah</h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <span><strong>Format:</strong> $a \times 10^n$</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <span><strong>Nilai a:</strong> Harus $1 \le a < 10$. (Contoh: 1.5 benar, 15.0 salah).</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <span><strong>Pangkat Positif ($10^n$):</strong> Untuk bilangan besar (>10). Koma bergeser ke kiri.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i> <span><strong>Pangkat Negatif ($10^{-n}$):</strong> Untuk bilangan kecil (0 < x < 1). Koma bergeser ke kanan.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: Analisis Data Sains (NEW) -->
+        <section id="tab-analisis" class="hidden fade-in space-y-6">
+            <header class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-800">Analisis Data Sains</h2>
+                <p class="text-slate-600">Membandingkan rasio dua besaran menggunakan sifat pembagian eksponen.</p>
             </header>
 
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-slate-700 mb-2">Pilih Operasi</label>
-                    <select id="op-type" class="w-full p-2 border rounded bg-slate-50" onchange="updateOpUI()">
-                        <option value="mul">Perkalian (a^m × a^n)</option>
-                        <option value="div">Pembagian (a^m ÷ a^n)</option>
-                        <option value="pow">Pemangkatan ((a^m)^n)</option>
-                    </select>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700">Basis (a)</label>
-                        <input type="number" id="op-base" value="2" class="w-full p-2 border rounded">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="p-4 bg-blue-50 rounded border border-blue-100">
+                        <h4 class="font-bold text-blue-800 mb-2">Objek A (Besar/Kecil)</h4>
+                        <label class="text-xs text-slate-500">Nilai (Desimal)</label>
+                        <input type="number" id="data-a" class="w-full p-2 mb-2 border rounded" placeholder="Contoh: 5972000000000000000000000">
+                        <button onclick="document.getElementById('data-a').value=5.972e24" class="text-xs text-blue-600 underline">Isi Massa Bumi (kg)</button>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700" id="label-m">Pangkat 1 (m)</label>
-                        <input type="number" id="op-m" value="3" class="w-full p-2 border rounded">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700" id="label-n">Pangkat 2 (n)</label>
-                        <input type="number" id="op-n" value="2" class="w-full p-2 border rounded">
+                    <div class="p-4 bg-green-50 rounded border border-green-100">
+                        <h4 class="font-bold text-green-800 mb-2">Objek B (Besar/Kecil)</h4>
+                        <label class="text-xs text-slate-500">Nilai (Desimal)</label>
+                        <input type="number" id="data-b" class="w-full p-2 mb-2 border rounded" placeholder="Contoh: 73480000000000000000000">
+                        <button onclick="document.getElementById('data-b').value=7.348e22" class="text-xs text-green-600 underline">Isi Massa Bulan (kg)</button>
                     </div>
                 </div>
 
-                <button onclick="calcOpExponent()" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700 transition">Hitung & Analisis</button>
+                <button onclick="analyzeData()" class="bg-slate-800 text-white px-6 py-2 rounded hover:bg-slate-900 shadow">Bandingkan Nilai</button>
 
-                <div id="result-op" class="mt-6 hidden">
-                    <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
-                        <p class="text-indigo-900 font-bold mb-2">Langkah Penyelesaian:</p>
-                        <div id="op-display" class="math-font text-lg md:text-xl"></div>
-                        <p id="op-final" class="mt-3 font-mono font-bold text-xl text-indigo-700"></p>
+                <div id="analisis-res" class="hidden mt-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-white border rounded">
+                            <p class="text-sm font-bold text-slate-500">Bentuk Baku A:</p>
+                            <p class="text-xl font-mono text-blue-600" id="baku-a"></p>
+                        </div>
+                        <div class="p-4 bg-white border rounded">
+                            <p class="text-sm font-bold text-slate-500">Bentuk Baku B:</p>
+                            <p class="text-xl font-mono text-green-600" id="baku-b"></p>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded text-yellow-900">
+                        <h4 class="font-bold text-lg mb-2">Hasil Perbandingan (Rasio A : B)</h4>
+                        <div id="ratio-calc" class="font-mono text-lg mb-2"></div>
+                        <p id="ratio-concl" class="font-bold italic"></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- MODULE 3: Pertumbuhan Populasi -->
-        <section id="tab-populasi" class="hidden fade-in space-y-6">
-            <header class="mb-6">
-                <h2 class="text-2xl font-bold text-slate-800">Analisis Pertumbuhan Eksponensial</h2>
-                <p class="text-slate-600">Membandingkan model pertumbuhan populasi dengan laju (pangkat) berbeda.</p>
+        <!-- MODULE 4: Translasi (NEW) -->
+        <section id="tab-translasi" class="hidden fade-in space-y-6">
+            <header class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-800">Translasi (Pergeseran)</h2>
+                <p class="text-slate-600">Menentukan koordinat bayangan $P'(x', y')$ dari titik $P(x, y)$ yang ditranslasikan vektor $T(a, b)$.</p>
             </header>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Inputs -->
                 <div class="lg:col-span-1 space-y-4">
                     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-slate-700 mb-3 border-b pb-2">Parameter Awal</h3>
-                        <div class="space-y-3">
-                            <div>
-                                <label class="text-xs font-bold uppercase text-slate-500">Populasi Awal (P₀)</label>
-                                <input type="number" id="pop-awal" value="1000" class="w-full p-2 border rounded mt-1">
-                            </div>
-                            <div>
-                                <label class="text-xs font-bold uppercase text-slate-500">Waktu (t tahun)</label>
-                                <input type="number" id="pop-waktu" value="5" class="w-full p-2 border rounded mt-1">
-                            </div>
+                        <h3 class="font-bold text-slate-700 mb-3 border-b pb-2">Titik Awal P(x, y)</h3>
+                        <div class="flex gap-2">
+                            <div><label class="text-xs">x</label><input type="number" id="trans-x" value="2" class="w-full p-2 border rounded"></div>
+                            <div><label class="text-xs">y</label><input type="number" id="trans-y" value="3" class="w-full p-2 border rounded"></div>
                         </div>
                     </div>
 
                     <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-slate-700 mb-3 border-b pb-2">Perbandingan Laju</h3>
-                        <div class="space-y-3">
-                            <div class="p-3 bg-green-50 rounded border border-green-100">
-                                <label class="text-xs font-bold text-green-700">Laju Pertumbuhan A (%)</label>
-                                <input type="number" id="rate-a" value="5" class="w-full p-2 border rounded mt-1">
-                            </div>
-                            <div class="p-3 bg-orange-50 rounded border border-orange-100">
-                                <label class="text-xs font-bold text-orange-700">Laju Pertumbuhan B (%)</label>
-                                <input type="number" id="rate-b" value="8" class="w-full p-2 border rounded mt-1">
-                            </div>
+                        <h3 class="font-bold text-slate-700 mb-3 border-b pb-2">Vektor Translasi T(a, b)</h3>
+                        <div class="flex gap-2">
+                            <div><label class="text-xs">a (geser x)</label><input type="number" id="trans-a" value="4" class="w-full p-2 border rounded"></div>
+                            <div><label class="text-xs">b (geser y)</label><input type="number" id="trans-b" value="2" class="w-full p-2 border rounded"></div>
                         </div>
-                        <button onclick="calcPopulation()" class="w-full mt-4 bg-slate-800 text-white py-2 rounded hover:bg-slate-900">Analisis Perbedaan</button>
+                        <button onclick="calcTranslation()" class="w-full mt-4 bg-purple-600 text-white py-2 rounded hover:bg-purple-700 shadow">Hitung Bayangan</button>
+                    </div>
+
+                    <div id="trans-text-res" class="hidden p-4 bg-purple-50 border border-purple-200 rounded text-purple-900">
+                        <h4 class="font-bold">Hasil Perhitungan:</h4>
+                        <p class="font-mono mt-1">x' = x + a = <span id="res-x-calc"></span></p>
+                        <p class="font-mono">y' = y + b = <span id="res-y-calc"></span></p>
+                        <p class="text-xl font-bold mt-2">P'(<span id="res-x-final"></span>, <span id="res-y-final"></span>)</p>
                     </div>
                 </div>
 
-                <div class="lg:col-span-2">
-                    <div id="pop-result" class="hidden bg-white p-6 rounded-xl shadow-sm border border-slate-200 h-full">
-                        <h3 class="text-xl font-bold mb-4">Hasil Komparasi</h3>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-100 text-slate-600 text-sm">
-                                        <th class="p-3 rounded-l-lg">Skenario</th>
-                                        <th class="p-3">Rumus: P₀(1 + r)ᵗ</th>
-                                        <th class="p-3 rounded-r-lg">Hasil Akhir</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="text-sm">
-                                    <tr class="border-b">
-                                        <td class="p-3 font-semibold text-green-700">Skenario A</td>
-                                        <td class="p-3 font-mono" id="formula-a"></td>
-                                        <td class="p-3 font-bold text-lg" id="res-a"></td>
-                                    </tr>
-                                    <tr class="border-b">
-                                        <td class="p-3 font-semibold text-orange-700">Skenario B</td>
-                                        <td class="p-3 font-mono" id="formula-b"></td>
-                                        <td class="p-3 font-bold text-lg" id="res-b"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="mt-6 p-4 bg-yellow-50 rounded text-yellow-800 text-sm">
-                            <strong class="block mb-1"><i class="fas fa-info-circle"></i> Analisis:</strong>
-                            <span id="pop-analysis"></span>
-                        </div>
+                <!-- Visualization -->
+                <div class="lg:col-span-2 bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center">
+                    <h3 class="text-sm font-bold text-slate-400 mb-2 w-full text-left">Visualisasi Kartesius</h3>
+                    <div class="relative w-full h-80 graph-bg border border-slate-300 rounded overflow-hidden" id="graph-container">
+                        <!-- Origin Lines -->
+                        <div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-400"></div> <!-- X Axis -->
+                        <div class="absolute left-1/2 top-0 h-full w-0.5 bg-slate-400"></div> <!-- Y Axis -->
+                        
+                        <!-- Points will be injected here via JS -->
+                        <div id="graph-points" class="absolute inset-0"></div>
                     </div>
+                    <p class="text-xs text-slate-400 mt-2">*Skala grafik otomatis menyesuaikan agar titik terlihat.</p>
                 </div>
             </div>
         </section>
 
-        <!-- MODULE 4: Akar & Pangkat -->
+        <!-- MODULE 5: Definisi Akar (Existing) -->
         <section id="tab-akar" class="hidden fade-in space-y-6">
-             <header class="mb-6">
-                <h2 class="text-2xl font-bold text-slate-800">Definisi Akar Pangkat</h2>
-                <p class="text-slate-600">Memahami akar pangkat a sebagai kebalikan dari perpangkatan.</p>
+            <header class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-800">Akar Pangkat</h2>
+                <p class="text-slate-600">Memahami hubungan kebalikan antara pangkat dan akar.</p>
             </header>
-
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                <div class="flex flex-col md:flex-row gap-4 mb-6">
-                    <button onclick="setRootMode(2)" id="mode-sqrt" class="flex-1 py-3 px-4 bg-blue-600 text-white rounded shadow text-center font-bold transition">Akar Kuadrat (√a)</button>
-                    <button onclick="setRootMode(3)" id="mode-cbrt" class="flex-1 py-3 px-4 bg-white border border-slate-300 text-slate-600 rounded shadow-sm hover:bg-slate-50 text-center font-bold transition">Akar Pangkat 3 (³√a)</button>
+                <div class="flex gap-4 mb-4">
+                    <button onclick="calcRoot(2)" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 rounded border">Akar Kuadrat (√)</button>
+                    <button onclick="calcRoot(3)" class="flex-1 py-2 bg-slate-100 hover:bg-slate-200 rounded border">Akar Pangkat 3 (³√)</button>
                 </div>
-
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Masukkan Bilangan (a)</label>
-                    <input type="number" id="root-input" class="w-full p-3 border rounded text-lg" placeholder="Contoh: 64">
-                </div>
-                <button onclick="calcRoot()" class="bg-teal-600 text-white px-6 py-2 rounded hover:bg-teal-700 transition">Cari Akar</button>
-
-                <div id="root-result" class="mt-8 hidden">
-                    <div class="flex flex-col items-center justify-center space-y-4 p-6 bg-slate-50 rounded-xl border border-slate-200">
-                        <div class="text-4xl font-bold text-slate-800 math-font" id="root-symbol-display"></div>
-                        <i class="fas fa-arrow-down text-slate-400"></i>
-                        <div class="text-xl text-slate-600">Kebalikan dari:</div>
-                        <div class="text-2xl font-mono text-teal-700" id="power-check-display"></div>
-                    </div>
-                </div>
+                <input type="number" id="root-input" class="w-full p-2 border rounded mb-2" placeholder="Masukkan angka (misal: 64)">
+                <div id="root-result" class="p-4 bg-slate-50 mt-4 rounded text-center text-xl font-bold text-slate-700 min-h-[60px]"></div>
             </div>
         </section>
 
-        <!-- MODULE 5: Menyederhanakan Akar -->
+        <!-- MODULE 6: Menyederhanakan Akar (Existing) -->
         <section id="tab-sederhana" class="hidden fade-in space-y-6">
-            <header class="mb-6">
-                <h2 class="text-2xl font-bold text-slate-800">Bentuk Akar & Rasionalisasi</h2>
-                <p class="text-slate-600">Menyederhanakan bentuk akar dan merasionalkan penyebut pecahan.</p>
+            <header class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-slate-800">Menyederhanakan Bentuk Akar</h2>
             </header>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Card 1: Sederhanakan -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-lg mb-4 text-purple-700"><i class="fas fa-cut mr-2"></i>Sederhanakan Akar (√x)</h3>
-                    <div class="mb-4">
-                        <label class="block text-sm text-slate-600 mb-1">Masukkan angka di dalam akar</label>
-                        <input type="number" id="simple-root-input" class="w-full p-2 border rounded" placeholder="Contoh: 75">
-                    </div>
-                    <button onclick="simplifySurd()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 w-full">Sederhanakan</button>
-                    <div id="simple-res" class="mt-4 p-3 bg-purple-50 rounded text-center hidden">
-                        <span class="text-sm text-slate-500">Hasil:</span><br>
-                        <span class="text-2xl math-font font-bold text-purple-800" id="simple-res-text"></span>
-                        <div class="text-xs text-slate-500 mt-2 border-t border-purple-200 pt-2" id="simple-steps"></div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Merasionalkan -->
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                    <h3 class="font-bold text-lg mb-4 text-rose-700"><i class="fas fa-divide mr-2"></i>Rasionalkan (a / √b)</h3>
-                    <div class="flex items-center gap-2 mb-4">
-                        <input type="number" id="rat-a" class="w-1/3 p-2 border rounded text-center" placeholder="a">
-                        <span class="text-xl">/</span>
-                        <div class="w-1/3 relative">
-                            <span class="absolute left-2 top-2 text-slate-400">√</span>
-                            <input type="number" id="rat-b" class="w-full pl-6 p-2 border rounded text-center" placeholder="b">
-                        </div>
-                    </div>
-                    <button onclick="rationalize()" class="bg-rose-600 text-white px-4 py-2 rounded hover:bg-rose-700 w-full">Rasionalkan</button>
-                    <div id="rat-res" class="mt-4 p-3 bg-rose-50 rounded text-center hidden">
-                        <span class="text-sm text-slate-500">Bentuk Rasional:</span><br>
-                        <span class="text-xl math-font font-bold text-rose-800" id="rat-res-text"></span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-         <!-- MODULE 6: Studi Kasus -->
-         <section id="tab-kasus" class="hidden fade-in space-y-6">
-            <header class="mb-6">
-                <h2 class="text-2xl font-bold text-slate-800">Analisis Permasalahan Akar Kuadrat</h2>
-                <p class="text-slate-600">Penerapan matematika pada masalah geometri sederhana.</p>
-            </header>
-
             <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                <div class="mb-4">
-                    <h3 class="font-bold text-lg text-slate-800">Kasus: Luas Persegi & Panjang Sisi</h3>
-                    <p class="text-slate-600 text-sm mt-1">
-                        Diketahui luas sebuah tanah berbentuk persegi adalah <span id="case-area-display" class="font-bold">L</span> meter persegi. 
-                        Berapa panjang sisi tanah tersebut dan berapa kelilingnya untuk memasang pagar?
-                    </p>
+                <label class="block text-sm mb-1">Nilai di dalam akar (√x)</label>
+                <div class="flex gap-2">
+                    <input type="number" id="simple-input" class="flex-1 p-2 border rounded" placeholder="Contoh: 75">
+                    <button onclick="simplifySurd()" class="bg-orange-500 text-white px-4 rounded hover:bg-orange-600">Proses</button>
                 </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Masukkan Luas Tanah (m²)</label>
-                    <input type="number" id="case-area" class="w-full md:w-1/2 p-2 border rounded" placeholder="Contoh: 144 atau 50">
-                </div>
-                <button onclick="solveCase()" class="bg-emerald-600 text-white px-6 py-2 rounded hover:bg-emerald-700">Analisis Solusi</button>
-
-                <div id="case-result" class="hidden mt-6 border-t pt-4">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-emerald-50 p-4 rounded border border-emerald-100">
-                            <h4 class="font-bold text-emerald-800 mb-2">1. Menentukan Panjang Sisi</h4>
-                            <p class="text-sm text-slate-700 mb-1">Rumus: <span class="math-font">s = √Luas</span></p>
-                            <p class="text-lg font-mono" id="case-side-calc"></p>
-                        </div>
-                        <div class="bg-blue-50 p-4 rounded border border-blue-100">
-                            <h4 class="font-bold text-blue-800 mb-2">2. Menentukan Keliling (Pagar)</h4>
-                            <p class="text-sm text-slate-700 mb-1">Rumus: <span class="math-font">K = 4 × s</span></p>
-                            <p class="text-lg font-mono" id="case-perimeter-calc"></p>
-                        </div>
-                    </div>
-                    <div class="mt-4 p-3 bg-slate-100 rounded text-sm text-slate-600 italic">
-                        <i class="fas fa-comment-dots mr-2"></i>
-                        <span id="case-conclusion"></span>
-                    </div>
-                </div>
+                <div id="simple-res" class="mt-4 text-center font-bold text-2xl text-orange-700 min-h-[40px]"></div>
             </div>
         </section>
 
     </main>
 
     <script>
-        // --- NAVIGATION LOGIC ---
+        // --- NAVIGATION ---
         function switchTab(tabId) {
-            // Hide all sections
-            const sections = document.querySelectorAll('main section');
-            sections.forEach(s => s.classList.add('hidden'));
-            
-            // Show selected section
+            document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
             document.getElementById(tabId).classList.remove('hidden');
-
-            // Update button styles
-            const buttons = document.querySelectorAll('aside nav button');
-            buttons.forEach(b => {
-                b.classList.remove('active-tab', 'bg-blue-600', 'text-white');
-                b.classList.add('text-slate-600'); 
+            
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active-tab');
+                b.classList.add('text-slate-600', 'hover:bg-blue-50');
             });
-
-            // Set active button style
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.add('active-tab');
-            activeBtn.classList.remove('text-slate-600');
+            
+            const btn = document.getElementById('btn-' + tabId);
+            btn.classList.add('active-tab');
+            btn.classList.remove('text-slate-600', 'hover:bg-blue-50');
         }
 
-        // --- MODULE 1: BASIC EXPONENTS ---
+        // --- 1. EKSPONEN DASAR ---
         function calcBasicExponent() {
             const a = parseFloat(document.getElementById('base-exp').value);
             const n = parseFloat(document.getElementById('power-exp').value);
-            const displayDiv = document.getElementById('exp-steps');
-            const resultBox = document.getElementById('result-eksponen');
+            const display = document.getElementById('exp-steps');
+            const box = document.getElementById('result-eksponen');
 
-            if (isNaN(a) || isNaN(n)) {
-                alert("Mohon masukkan angka yang valid.");
+            if (isNaN(a) || isNaN(n)) return;
+            box.classList.remove('hidden');
+
+            let res = Math.pow(a, n);
+            let html = "";
+            
+            if (n === 0) html = `Karena pangkat 0, maka <strong>${a}⁰ = 1</strong>`;
+            else if (n < 0) html = `Pangkat Negatif: ${a}<sup>${n}</sup> = 1/${a}<sup>${Math.abs(n)}</sup> = 1/${Math.pow(a, Math.abs(n))} = <strong>${res}</strong>`;
+            else html = `${a}<sup>${n}</sup> = <strong>${res}</strong>`;
+            
+            display.innerHTML = html;
+        }
+
+        // --- 2. NOTASI ILMIAH (NEW LOGIC) ---
+        function setSciInput(val) {
+            document.getElementById('sci-input').value = val;
+        }
+
+        function calcScientific() {
+            const val = parseFloat(document.getElementById('sci-input').value);
+            if (isNaN(val)) return;
+
+            const box = document.getElementById('sci-result');
+            const output = document.getElementById('sci-output-val');
+            const explain = document.getElementById('sci-explanation');
+            
+            box.classList.remove('hidden');
+
+            if (val === 0) {
+                output.innerHTML = "0";
+                explain.innerHTML = "Angka 0 tidak memiliki bentuk baku standar.";
                 return;
             }
 
-            resultBox.classList.remove('hidden');
-            let steps = "";
+            // Built-in toExponential gives us "1.23e+5"
+            let sciStr = val.toExponential(); 
+            let [base, exp] = sciStr.split('e');
+            let n = parseInt(exp);
+            let a = parseFloat(base);
 
-            if (n === 0) {
-                steps = `
-                    <div class="mb-2"><strong>Aturan Pangkat Nol:</strong></div>
-                    <div>${a}<sup>0</sup> = 1</div>
-                    <div class="text-xs text-slate-500 mt-1">(Setiap bilangan bukan nol dipangkatkan 0 hasilnya 1)</div>
-                `;
+            // Clean floating point errors (e.g., 1.9999999)
+            a = parseFloat(a.toFixed(4)); 
+            
+            // Format nice HTML
+            output.innerHTML = `${a} × 10<sup>${n}</sup>`;
+
+            // Explanation logic
+            let expText = "";
+            if (n > 0) {
+                expText = `Karena bilangan asli > 10, koma digeser ke <strong>kiri</strong> sebanyak <strong>${n} langkah</strong>, sehingga pangkatnya positif (${n}).`;
             } else if (n < 0) {
-                const posN = Math.abs(n);
-                const denom = Math.pow(a, posN);
-                const result = 1 / denom;
-                steps = `
-                    <div class="mb-2"><strong>Aturan Pangkat Negatif (a<sup>-n</sup> = 1/a<sup>n</sup>):</strong></div>
-                    <div>${a}<sup>${n}</sup> = 1 / ${a}<sup>${posN}</sup></div>
-                    <div>= 1 / ${denom}</div>
-                    <div class="font-bold text-lg mt-2">= ${result}</div>
-                `;
+                expText = `Karena bilangan asli antara 0 dan 1 (desimal kecil), koma digeser ke <strong>kanan</strong> sebanyak <strong>${Math.abs(n)} langkah</strong>, sehingga pangkatnya negatif (${n}).`;
             } else {
-                const result = Math.pow(a, n);
-                steps = `
-                    <div class="mb-2"><strong>Pangkat Positif Biasa:</strong></div>
-                    <div>${a}<sup>${n}</sup> = ${result}</div>
-                `;
+                expText = `Bilangan sudah berada di antara 1 dan 10, jadi pangkatnya 0 (× 10⁰ = × 1).`;
             }
 
-            displayDiv.innerHTML = steps;
+            explain.innerHTML = `
+                <strong>Langkah Analisis:</strong><br>
+                1. Ubah angka menjadi $a$ dimana $1 \\le a < 10$. Diperoleh $a = ${a}$.<br>
+                2. Hitung pergeseran koma. ${expText}
+            `;
         }
 
-        // --- MODULE 2: OPERATIONS ---
-        function updateOpUI() {
-            const type = document.getElementById('op-type').value;
-            const labelM = document.getElementById('label-m');
-            const labelN = document.getElementById('label-n');
-
-            if (type === 'pow') {
-                labelM.innerText = "Pangkat Dalam (m)";
-                labelN.innerText = "Pangkat Luar (n)";
-            } else {
-                labelM.innerText = "Pangkat 1 (m)";
-                labelN.innerText = "Pangkat 2 (n)";
-            }
+        // --- 3. ANALISIS DATA SAINS (NEW LOGIC) ---
+        function formatSci(num) {
+            let [b, e] = num.toExponential().split('e');
+            return `${parseFloat(parseFloat(b).toFixed(2))} × 10<sup>${parseInt(e)}</sup>`;
         }
 
-        function calcOpExponent() {
-            const type = document.getElementById('op-type').value;
-            const a = parseFloat(document.getElementById('op-base').value);
-            const m = parseFloat(document.getElementById('op-m').value);
-            const n = parseFloat(document.getElementById('op-n').value);
+        function analyzeData() {
+            const valA = parseFloat(document.getElementById('data-a').value);
+            const valB = parseFloat(document.getElementById('data-b').value);
 
-            const display = document.getElementById('op-display');
-            const final = document.getElementById('op-final');
-            document.getElementById('result-op').classList.remove('hidden');
+            if (isNaN(valA) || isNaN(valB)) return;
 
-            if (type === 'mul') {
-                // a^m * a^n = a^(m+n)
-                const newExp = m + n;
-                const res = Math.pow(a, newExp);
-                display.innerHTML = `${a}<sup>${m}</sup> × ${a}<sup>${n}</sup> = ${a}<sup>(${m} + ${n})</sup> = ${a}<sup>${newExp}</sup>`;
-                final.innerText = `Hasil Nilai: ${res}`;
-            } else if (type === 'div') {
-                // a^m / a^n = a^(m-n)
-                const newExp = m - n;
-                const res = Math.pow(a, newExp);
-                display.innerHTML = `${a}<sup>${m}</sup> ÷ ${a}<sup>${n}</sup> = ${a}<sup>(${m} - ${n})</sup> = ${a}<sup>${newExp}</sup>`;
-                
-                // Handle negative result display nicely
-                if(newExp < 0) {
-                     final.innerHTML = `Hasil Nilai: ${res} <span class="text-sm font-normal text-slate-500">(1/${Math.pow(a, Math.abs(newExp))})</span>`;
-                } else {
-                     final.innerText = `Hasil Nilai: ${res}`;
-                }
-            } else if (type === 'pow') {
-                // (a^m)^n = a^(m*n)
-                const newExp = m * n;
-                const res = Math.pow(a, newExp);
-                display.innerHTML = `(${a}<sup>${m}</sup>)<sup>${n}</sup> = ${a}<sup>(${m} × ${n})</sup> = ${a}<sup>${newExp}</sup>`;
-                final.innerText = `Hasil Nilai: ${res}`;
-            }
-        }
-
-        // --- MODULE 3: POPULATION ---
-        function calcPopulation() {
-            const p0 = parseFloat(document.getElementById('pop-awal').value);
-            const t = parseFloat(document.getElementById('pop-waktu').value);
-            const rA = parseFloat(document.getElementById('rate-a').value) / 100;
-            const rB = parseFloat(document.getElementById('rate-b').value) / 100;
-
-            const resA = p0 * Math.pow((1 + rA), t);
-            const resB = p0 * Math.pow((1 + rB), t);
-
-            document.getElementById('pop-result').classList.remove('hidden');
-
-            document.getElementById('formula-a').innerHTML = `${p0}(1 + ${rA})<sup>${t}</sup>`;
-            document.getElementById('res-a').innerText = Math.round(resA).toLocaleString('id-ID');
-
-            document.getElementById('formula-b').innerHTML = `${p0}(1 + ${rB})<sup>${t}</sup>`;
-            document.getElementById('res-b').innerText = Math.round(resB).toLocaleString('id-ID');
-
-            const diff = Math.round(Math.abs(resA - resB));
-            const winner = resA > resB ? "A" : "B";
+            document.getElementById('analisis-res').classList.remove('hidden');
             
-            document.getElementById('pop-analysis').innerText = 
-                `Dengan perbedaan laju pertumbuhan sebesar ${Math.abs((rA - rB)*100).toFixed(1)}%, ` +
-                `Populasi pada Skenario ${winner} lebih banyak ${diff.toLocaleString('id-ID')} jiwa setelah ${t} tahun. ` +
-                `Ini menunjukkan efek "compounding" (bunga berbunga) dari fungsi eksponensial.`;
+            // Display standard form
+            document.getElementById('baku-a').innerHTML = formatSci(valA);
+            document.getElementById('baku-b').innerHTML = formatSci(valB);
+
+            // Calculate ratio
+            const ratio = valA / valB;
+            const ratioExp = valA.toExponential().split('e')[1] - valB.toExponential().split('e')[1];
+            
+            let concl = "";
+            if (ratio > 1) {
+                concl = `Objek A sekitar ${ratio.toExponential(2)} kali lebih besar dari Objek B.`;
+            } else if (ratio < 1) {
+                concl = `Objek A hanya ${(ratio*100).toFixed(4)}% dari Objek B (Objek B lebih besar).`;
+            } else {
+                concl = "Kedua objek memiliki nilai yang sama.";
+            }
+
+            document.getElementById('ratio-calc').innerHTML = `
+                Rasio = $\\frac{A}{B} = \\frac{${formatSci(valA)}}{${formatSci(valB)}} = ${formatSci(ratio)}$
+            `;
+            document.getElementById('ratio-concl').innerText = concl;
         }
 
-        // --- MODULE 4: ROOTS ---
-        let rootMode = 2; // 2 for sqrt, 3 for cbrt
+        // --- 4. TRANSLASI GEOMETRI (NEW LOGIC) ---
+        function calcTranslation() {
+            const x = parseFloat(document.getElementById('trans-x').value);
+            const y = parseFloat(document.getElementById('trans-y').value);
+            const a = parseFloat(document.getElementById('trans-a').value);
+            const b = parseFloat(document.getElementById('trans-b').value);
 
-        function setRootMode(n) {
-            rootMode = n;
-            document.getElementById('mode-sqrt').className = n === 2 ? "flex-1 py-3 px-4 bg-blue-600 text-white rounded shadow text-center font-bold transition" : "flex-1 py-3 px-4 bg-white border border-slate-300 text-slate-600 rounded shadow-sm hover:bg-slate-50 text-center font-bold transition";
-            document.getElementById('mode-cbrt').className = n === 3 ? "flex-1 py-3 px-4 bg-blue-600 text-white rounded shadow text-center font-bold transition" : "flex-1 py-3 px-4 bg-white border border-slate-300 text-slate-600 rounded shadow-sm hover:bg-slate-50 text-center font-bold transition";
+            if (isNaN(x) || isNaN(y) || isNaN(a) || isNaN(b)) return;
+
+            const xPrime = x + a;
+            const yPrime = y + b;
+
+            // Text Result
+            document.getElementById('trans-text-res').classList.remove('hidden');
+            document.getElementById('res-x-calc').innerText = `${x} + (${a}) = ${xPrime}`;
+            document.getElementById('res-y-calc').innerText = `${y} + (${b}) = ${yPrime}`;
+            document.getElementById('res-x-final').innerText = xPrime;
+            document.getElementById('res-y-final').innerText = yPrime;
+
+            // Visualization (Simple CSS positioning relative to center)
+            const graph = document.getElementById('graph-points');
+            graph.innerHTML = ''; // Clear old points
+
+            // Determine scale to fit both points in the 320x320px box (approx)
+            // We need max absolute value of x, y, xPrime, yPrime
+            const maxVal = Math.max(Math.abs(x), Math.abs(y), Math.abs(xPrime), Math.abs(yPrime), 5) * 1.2;
+            
+            // Function to map coordinate to percentage (50% is 0,0)
+            const toPct = (val) => 50 + (val / maxVal * 40); // 40 is scaling factor to keep inside padding
+
+            // Draw Point P (Red)
+            const p = document.createElement('div');
+            p.className = 'absolute w-3 h-3 bg-red-500 rounded-full border border-white shadow';
+            p.style.left = `calc(${toPct(x)}% - 6px)`;
+            p.style.bottom = `calc(${toPct(y)}% - 6px)`; // Bottom is Y+
+            p.title = `P(${x}, ${y})`;
+            
+            const pLabel = document.createElement('div');
+            pLabel.innerText = "P";
+            pLabel.className = "absolute text-xs font-bold text-red-600";
+            pLabel.style.left = `calc(${toPct(x)}% + 5px)`;
+            pLabel.style.bottom = `calc(${toPct(y)}% + 5px)`;
+
+            // Draw Point P' (Blue)
+            const pPrime = document.createElement('div');
+            pPrime.className = 'absolute w-3 h-3 bg-blue-600 rounded-full border border-white shadow';
+            pPrime.style.left = `calc(${toPct(xPrime)}% - 6px)`;
+            pPrime.style.bottom = `calc(${toPct(yPrime)}% - 6px)`;
+            pPrime.title = `P'(${xPrime}, ${yPrime})`;
+
+            const pPrimeLabel = document.createElement('div');
+            pPrimeLabel.innerText = "P'";
+            pPrimeLabel.className = "absolute text-xs font-bold text-blue-700";
+            pPrimeLabel.style.left = `calc(${toPct(xPrime)}% + 5px)`;
+            pPrimeLabel.style.bottom = `calc(${toPct(yPrime)}% + 5px)`;
+
+            // Draw Arrow (simple line using SVG)
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("class", "absolute inset-0 w-full h-full pointer-events-none");
+            
+            // Convert percentages to 0-1 range for SVG
+            const x1 = toPct(x) + "%";
+            const y1 = (100 - toPct(y)) + "%"; // SVG Y is top-down
+            const x2 = toPct(xPrime) + "%";
+            const y2 = (100 - toPct(yPrime)) + "%";
+
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", x1);
+            line.setAttribute("y1", y1);
+            line.setAttribute("x2", x2);
+            line.setAttribute("y2", y2);
+            line.setAttribute("stroke", "#9333ea");
+            line.setAttribute("stroke-width", "2");
+            line.setAttribute("stroke-dasharray", "4");
+
+            svg.appendChild(line);
+            graph.appendChild(svg);
+            graph.appendChild(p);
+            graph.appendChild(pLabel);
+            graph.appendChild(pPrime);
+            graph.appendChild(pPrimeLabel);
         }
 
-        function calcRoot() {
+        // --- 5 & 6. EXISTING FUNCTIONS (Akar & Sederhana) ---
+        function calcRoot(n) {
             const val = parseFloat(document.getElementById('root-input').value);
-            const resultDiv = document.getElementById('root-result');
-            resultDiv.classList.remove('hidden');
-
-            if (val < 0 && rootMode === 2) {
-                document.getElementById('root-symbol-display').innerText = "Tidak Terdefinisi";
-                document.getElementById('power-check-display').innerText = "Akar genap dari bilangan negatif bukan bilangan real.";
-                return;
-            }
-
-            let result;
-            let symbolHtml;
-
-            if (rootMode === 2) {
-                result = Math.sqrt(val);
-                symbolHtml = `√${val} = ${parseFloat(result.toFixed(4))}`;
-            } else {
-                result = Math.cbrt(val);
-                symbolHtml = `³√${val} = ${parseFloat(result.toFixed(4))}`;
-            }
-
-            document.getElementById('root-symbol-display').innerHTML = symbolHtml;
-            document.getElementById('power-check-display').innerHTML = 
-                `${parseFloat(result.toFixed(4))}<sup>${rootMode}</sup> ≈ ${val}`;
+            const box = document.getElementById('root-result');
+            if(isNaN(val)) return;
+            const res = n === 2 ? Math.sqrt(val) : Math.cbrt(val);
+            box.innerText = res % 1 === 0 ? res : res.toFixed(4);
         }
 
-        // --- MODULE 5: SIMPLIFY & RATIONALIZE ---
         function simplifySurd() {
-            const n = parseInt(document.getElementById('simple-root-input').value);
-            const resBox = document.getElementById('simple-res');
-            const resText = document.getElementById('simple-res-text');
-            const steps = document.getElementById('simple-steps');
-
-            if (isNaN(n) || n < 0) { alert("Masukkan bilangan bulat positif"); return; }
-
-            resBox.classList.remove('hidden');
-
-            // Logic to find largest square factor
-            let inside = n;
-            let outside = 1;
+            const n = parseInt(document.getElementById('simple-input').value);
+            const box = document.getElementById('simple-res');
+            if (isNaN(n) || n < 0) return;
             
+            let inside = n, outside = 1;
             for (let i = 2; i * i <= inside; i++) {
-                while (inside % (i * i) === 0) {
-                    outside *= i;
-                    inside /= (i * i);
-                }
+                while (inside % (i * i) === 0) { outside *= i; inside /= (i * i); }
             }
-
-            if (outside === 1) {
-                resText.innerText = `√${n}`;
-                steps.innerText = "Bentuk akar sudah paling sederhana (tidak ada faktor kuadrat sempurna selain 1).";
-            } else if (inside === 1) {
-                resText.innerText = `${outside}`;
-                steps.innerText = `${n} adalah kuadrat sempurna (${outside} x ${outside}).`;
-            } else {
-                resText.innerText = `${outside}√${inside}`;
-                steps.innerText = `Faktor kuadrat terbesar adalah ${outside*outside} (${outside}²). Maka √${n} = √(${outside*outside} × ${inside}) = ${outside}√${inside}.`;
-            }
+            if (outside === 1) box.innerHTML = `√${n}`;
+            else if (inside === 1) box.innerHTML = `${outside}`;
+            else box.innerHTML = `${outside}√${inside}`;
         }
 
-        function rationalize() {
-            const a = parseFloat(document.getElementById('rat-a').value);
-            const b = parseFloat(document.getElementById('rat-b').value); // inside root
-            const resBox = document.getElementById('rat-res');
-            const resText = document.getElementById('rat-res-text');
-
-            if (isNaN(a) || isNaN(b) || b <= 0) { alert("Input tidak valid"); return; }
-            
-            resBox.classList.remove('hidden');
-
-            // Form: a / √b  =>  (a√b) / b
-            // Simplify fraction a/b if possible
-            
-            function gcd(x, y) { return !y ? x : gcd(y, x % y); }
-            const common = gcd(a, b);
-            
-            const numCoef = a / common;
-            const denom = b / common;
-
-            // Logic to display nicely
-            if (denom === 1) {
-                resText.innerText = `${numCoef}√${b}`;
-            } else {
-                resText.innerHTML = `
-                    <div class="inline-block text-center align-middle">
-                        <div class="border-b border-slate-800 pb-1">${numCoef}√${b}</div>
-                        <div class="pt-1">${denom}</div>
-                    </div>
-                `;
-            }
-        }
-
-        // --- MODULE 6: CASE STUDY ---
-        function solveCase() {
-            const L = parseFloat(document.getElementById('case-area').value);
-            if(isNaN(L) || L <= 0) return;
-
-            document.getElementById('case-result').classList.remove('hidden');
-            
-            // Side
-            const s = Math.sqrt(L);
-            const sFormatted = Number.isInteger(s) ? s : s.toFixed(2);
-            
-            // Perimeter
-            const k = 4 * s;
-            const kFormatted = Number.isInteger(k) ? k : k.toFixed(2);
-
-            document.getElementById('case-side-calc').innerHTML = 
-                `√${L} = <strong>${sFormatted} m</strong>`;
-            
-            document.getElementById('case-perimeter-calc').innerHTML = 
-                `4 × ${sFormatted} = <strong>${kFormatted} m</strong>`;
-
-            // Simplify root logic for explanation if needed
-            let explanation = "";
-            if (!Number.isInteger(s)) {
-                 // Try simplify logic reused
-                let inside = L;
-                let outside = 1;
-                for (let i = 2; i * i <= inside; i++) {
-                    while (inside % (i * i) === 0) { outside *= i; inside /= (i * i); }
-                }
-                if(outside > 1 && inside > 1) {
-                    explanation = `Secara bentuk akar eksak, panjang sisi adalah ${outside}√${inside} m.`;
-                }
-            }
-
-            document.getElementById('case-conclusion').innerText = 
-                `Kesimpulan: Jika Anda memiliki tanah seluas ${L} m², panjang setiap sisinya adalah ${sFormatted} meter. Anda memerlukan pagar sepanjang ${kFormatted} meter untuk mengelilinginya. ${explanation}`;
-        }
-
-        // Initialize first tab
-        switchTab('tab-eksponen');
+        // Init
+        switchTab('tab-notasi');
     </script>
 </body>
-              </html>
+                        </html>
